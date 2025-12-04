@@ -26,16 +26,32 @@ class DetailMovieVC: UIViewController
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        
+        fetchMovieDetail(id: movie.imdbID)
+    }
+    
+    func loadData() {
         ivPoster.loadFrom(url: movie.Poster)
         lblName.text = movie.Title
         lblYear.text = movie.Year
         lblSinop.text = movie.Plot
         lblDuration.text = movie.Runtime
         lblDirector.text = movie.Director
-        
-        
     }
     
+    // Para obtener detalle
+    func fetchMovieDetail(id: String) {
+        Task {
+            do {
+                movie = try await OMDbService.shared.getMovieById(id: id)
+                DispatchQueue.main.async {
+                    self.loadData()
+                }
+            } catch {
+                print("Error al obtener detalle: \(error)")
+            }
+        }
+    }
 
     /*
     // MARK: - Navigation
