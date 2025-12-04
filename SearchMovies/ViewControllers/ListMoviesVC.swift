@@ -23,7 +23,7 @@ class ListMoviesVC: UIViewController, UITableViewDataSource
         
         tvMovies.dataSource = self
         
-        fetchMovies(searchMovie: "Star Wars")
+        fetchMovies(searchMovie: "Ip Man")
         //fetchMovieDetail(id: "tt0111161")
     }
     
@@ -71,6 +71,15 @@ class ListMoviesVC: UIViewController, UITableViewDataSource
                 print("Error al obtener detalle: \(error)")
             }
         }
+    }
+    
+    
+    override func prepare(for segue: UIStoryboardSegue, sender: Any?) {
+        let detailViewController = segue.destination as! DetailMovieVC
+        let indexPath = tvMovies.indexPathForSelectedRow!
+        let movie = movie[indexPath.row]
+        detailViewController.movie = movie
+        tvMovies.deselectRow(at: indexPath, animated: true)
     }
     
 }

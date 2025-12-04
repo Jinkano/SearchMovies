@@ -51,6 +51,7 @@
                                             <outlet property="ivImgaeMovie" destination="3Jb-oq-F2k" id="xhN-7A-k8r"/>
                                             <outlet property="lblNameMovie" destination="Xmh-Wc-rCD" id="iQQ-KA-kvA"/>
                                             <outlet property="lblYearMovie" destination="cf9-ll-RCC" id="wR8-Lz-SuJ"/>
+                                            <segue destination="PAw-rx-A1m" kind="show" id="dMv-cr-mCF"/>
                                         </connections>
                                     </tableViewCell>
                                 </prototypes>
@@ -74,16 +75,16 @@
             </objects>
             <point key="canvasLocation" x="1052.6717557251909" y="114.78873239436621"/>
         </scene>
-        <!--View Controller-->
+        <!--Detalle de la pelicula-->
         <scene sceneID="eti-gL-u5P">
             <objects>
-                <viewController id="PAw-rx-A1m" sceneMemberID="viewController">
+                <viewController id="PAw-rx-A1m" customClass="DetailMovieVC" customModule="SearchMovies" customModuleProvider="target" sceneMemberID="viewController">
                     <view key="view" contentMode="scaleToFill" id="vdb-Mj-wzS">
                         <rect key="frame" x="0.0" y="0.0" width="393" height="852"/>
                         <autoresizingMask key="autoresizingMask" widthSizable="YES" heightSizable="YES"/>
                         <subviews>
                             <view contentMode="scaleToFill" translatesAutoresizingMaskIntoConstraints="NO" id="HvL-wT-ruc" userLabel="Contaimer">
-                                <rect key="frame" x="0.0" y="118" width="393" height="666"/>
+                                <rect key="frame" x="0.0" y="172" width="393" height="612"/>
                                 <subviews>
                                     <imageView clipsSubviews="YES" userInteractionEnabled="NO" contentMode="scaleAspectFit" horizontalHuggingPriority="251" verticalHuggingPriority="251" translatesAutoresizingMaskIntoConstraints="NO" id="s5u-tf-GeG">
                                         <rect key="frame" x="0.0" y="0.0" width="393" height="200"/>
@@ -99,8 +100,8 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Título" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="KTt-Q3-J7s">
-                                        <rect key="frame" x="8" y="237" width="45" height="22"/>
-                                        <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
+                                        <rect key="frame" x="8" y="237" width="377" height="22"/>
+                                        <autoresizingMask key="autoresizingMask" widthSizable="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                         <nil key="textColor"/>
                                         <nil key="highlightedColor"/>
@@ -127,7 +128,7 @@
                                         <nil key="highlightedColor"/>
                                     </label>
                                     <label opaque="NO" userInteractionEnabled="NO" contentMode="left" horizontalHuggingPriority="251" verticalHuggingPriority="251" fixedFrame="YES" text="Sinopsis" textAlignment="natural" lineBreakMode="tailTruncation" baselineAdjustment="alignBaselines" adjustsFontSizeToFit="NO" translatesAutoresizingMaskIntoConstraints="NO" id="ZsK-oU-KMV">
-                                        <rect key="frame" x="8" y="353" width="68" height="22"/>
+                                        <rect key="frame" x="8" y="353" width="377" height="22"/>
                                         <autoresizingMask key="autoresizingMask" flexibleMaxX="YES" flexibleMaxY="YES"/>
                                         <fontDescription key="fontDescription" type="system" pointSize="18"/>
                                         <nil key="textColor"/>
@@ -179,6 +180,15 @@
                             <constraint firstItem="HvL-wT-ruc" firstAttribute="leading" secondItem="Cbj-0u-i31" secondAttribute="leading" id="ZEv-w3-H7a"/>
                         </constraints>
                     </view>
+                    <navigationItem key="navigationItem" title="Detalle de la pelicula" id="B3o-t8-9OM"/>
+                    <connections>
+                        <outlet property="ivPoster" destination="s5u-tf-GeG" id="Q93-ez-Ned"/>
+                        <outlet property="lblDirector" destination="VfM-io-oUS" id="aRq-JW-Mpc"/>
+                        <outlet property="lblDuration" destination="4Ec-Lj-ofl" id="gJd-1G-mDM"/>
+                        <outlet property="lblName" destination="KTt-Q3-J7s" id="EBG-7k-clH"/>
+                        <outlet property="lblSinop" destination="ZsK-oU-KMV" id="sns-u2-86V"/>
+                        <outlet property="lblYear" destination="4x8-4s-cpp" id="2Ft-ZE-E8O"/>
+                    </connections>
                 </viewController>
                 <placeholder placeholderIdentifier="IBFirstResponder" id="Jq5-Wk-U70" userLabel="First Responder" customClass="UIResponder" sceneMemberID="firstResponder"/>
             </objects>

@@ -7,12 +7,33 @@
 
 import UIKit
 
-class DetailMovieVC: UIViewController {
+class DetailMovieVC: UIViewController
+{
+    
+    
+    @IBOutlet weak var ivPoster: UIImageView!
+    @IBOutlet weak var lblName: UILabel!
+    @IBOutlet weak var lblYear: UILabel!
+    @IBOutlet weak var lblSinop: UILabel!
+    @IBOutlet weak var lblDuration: UILabel!
+    @IBOutlet weak var lblDirector: UILabel!
+    
+    
+    var movie: DataMovie!
 
+    
     override func viewDidLoad() {
         super.viewDidLoad()
 
         // Do any additional setup after loading the view.
+        ivPoster.loadFrom(url: movie.Poster)
+        lblName.text = movie.Title
+        lblYear.text = movie.Year
+        lblSinop.text = movie.Plot
+        lblDuration.text = movie.Runtime
+        lblDirector.text = movie.Director
+        
+        
     }
     
 
